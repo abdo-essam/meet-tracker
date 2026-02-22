@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>📊 Meet Attendance Tracker</h1>
+      <div id="status" class="status status-waiting">Loading...</div>
+    </div>
+
+    <!-- Tip -->
+    <div id="tip" class="tip">
+      💡 Open the <strong>People panel</strong> (👥 icon) in Google Meet for best tracking accuracy
+    </div>
+
+    <!-- Meeting Info -->
+    <div class="info-box">
+      <div class="info-row"><span>Meeting:</span> <strong id="code">-</strong></div>
+      <div class="info-row"><span>Started:</span> <strong id="startTime">-</strong></div>
+      <div class="info-row"><span>Duration:</span> <strong id="duration">-</strong></div>
+      <div class="info-row"><span>Participants:</span> <strong id="count">0</strong></div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-green" id="startBtn">▶ Start Tracking</button>
+      <button class="btn btn-red" id="stopBtn" style="display:none">⏹ Stop Tracking</button>
+      <button class="btn btn-blue" id="scanBtn">🔄 Scan Now</button>
+    </div>
+
+    <!-- Participants Table -->
+    <div class="section-title">👥 Participants</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th>Duration</th>
+          <th>Rejoins</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="5" class="empty-msg">Waiting for participants...</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Export Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-green" id="csvBtn">📥 Export CSV</button>
+      <button class="btn btn-blue" id="copyBtn">📋 Copy Report</button>
+      <button class="btn btn-gray" id="jsonBtn">📥 Export JSON</button>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="section-title">📜 Past Meetings</div>
+      <div id="historyList">
+        <div class="empty-msg">No past meetings yet</div>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-red" id="clearBtn">🗑️ Clear History</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

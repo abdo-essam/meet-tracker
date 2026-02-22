@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Attendance Tracker",
+  "version": "2.0",
+  "description": "Track Google Meet attendance with join/leave times and duration",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
